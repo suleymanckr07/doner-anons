@@ -47,16 +47,18 @@ jobs:
           --paths app
           --collect-all winrt
           --collect-data certifi
+          --collect-all miniaudio
+          --hidden-import _cffi_backend
           app/main.py
 
       - name: Paketlenmiş uygulamayı dene
         id: exetest
-        continue-on-error: true
         shell: pwsh
         run: |
-          $p = Start-Process -FilePath "dist\DonerAnons\DonerAnons.exe" -ArgumentList "--self-test", "$PWD\selftest-exe" -Wait -PassThru
+          Start-Process -FilePath "dist\DonerAnons\DonerAnons.exe" -ArgumentList "--self-test", "$PWD\selftest-exe" -Wait
           Get-Content selftest-exe\rapor.txt
-          if ($p.ExitCode -ne 0) { exit 1 }
+          $r = Get-Content selftest-exe\rapor.txt -Raw
+          if ($r -notmatch "edge: OK" -or $r -notmatch "windows: OK") { Write-Error "Paketlenmis uygulama ses uretemedi"; exit 1 }
 
       - name: Kurulum dosyası (Inno Setup)
         shell: pwsh
