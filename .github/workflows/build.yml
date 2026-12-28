@@ -67,6 +67,7 @@ jobs:
           $iscc = Get-ChildItem "C:\Program Files (x86)\Inno Setup 6\ISCC.exe", "C:\Program Files\Inno Setup 6\ISCC.exe" -ErrorAction SilentlyContinue | Select-Object -First 1
           & $iscc.FullName /DMyAppVersion=1.0.0 installer\DonerAnons.iss
           Compress-Archive -Path dist\DonerAnons -DestinationPath output\DonerAnons-Tasinabilir.zip
+          Copy-Item selftest-exe\ornek_edge.wav output\Emel-ornek-anons.wav
 
       - uses: actions/upload-artifact@v4
         with:
